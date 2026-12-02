@@ -1,3 +1,4 @@
+export { changesSince } from "./changesSince.ts";
 export { createChunkCache } from "./chunkCache.ts";
 export { createRedis, createSubscriber } from "./createRedis.ts";
 export { keysetPage } from "./keysetPage.ts";
