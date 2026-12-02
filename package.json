@@ -1,0 +1,42 @@
+{
+  "name": "large-scale-data-grid",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.1.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "build": "pnpm --filter web build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d --wait postgres redis",
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "db:setup": "pnpm --filter db run setup",
+    "dev:grid-api": "pnpm --filter grid-api dev",
+    "dev:write-api": "pnpm --filter write-api dev",
+    "dev:projector": "pnpm --filter projector dev",
+    "dev:web": "pnpm --filter web dev",
+    "demo:up": "docker compose -f infra/docker-compose.yml --profile demo up -d --build --wait",
+    "demo:down": "docker compose -f infra/docker-compose.yml --profile demo down",
+    "demo:reset": "docker compose -f infra/docker-compose.yml --profile demo down --volumes"
+  },
+  "devDependencies": {
+    "@eslint/js": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "eslint-import-resolver-typescript": "catalog:",
+    "eslint-plugin-import-x": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "eslint-plugin-react-refresh": "catalog:",
+    "globals": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vitest": "catalog:"
+  }
+}
