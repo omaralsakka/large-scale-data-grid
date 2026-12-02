@@ -13,6 +13,7 @@ catalog:
   "@eslint/js": ^10.0.1
   "@fastify/websocket": ^11.3.8
   "@fontsource/jetbrains-mono": ^5.3.0
+  "@fontsource/titillium-web": ^5.3.0
   "@tailwindcss/vite": ^4.3.5
   "@testcontainers/postgresql": ^12.2.2
   "@testcontainers/redis": ^12.2.2

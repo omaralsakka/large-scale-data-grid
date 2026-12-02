@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "@fontsource/titillium-web/400.css";
+@import "@fontsource/titillium-web/600.css";
+@import "@fontsource/titillium-web/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+/* The Large-Scale Data Grid simulator's palette: neutral dark ground, green-tinted grid. */
+:root {
+  --bg-page: #171717;
+  --bg-panel: #1c1c1c;
+  --bg-raised: #2a2a2a;
+  --bg-raised-hover: #303030;
+  --seg-on: #3d3d3d;
+
+  --line: #343434;
+  --line-strong: #3a3a3a;
+
+  --fg: #ececec;
+  --fg-muted: #b8b8b8;
+  --fg-subtle: #9a9a9a;
+
+  --accent: #7aa2f7;
+  --ok: #3dd68c;
+  --warn: #f2b544;
+  --bad: #f26b6b;
+
+  --grid-bg: #0f1a15;
+  --grid-header: #0b1410;
+  --grid-row-alt: #121f19;
+  --grid-row-hover: #17291f;
+  --grid-line: #1f3329;
+  --grid-accent: #2fae6e;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Titillium Web", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --default-transition-duration: 300ms;
+
+  --color-page: var(--bg-page);
+  --color-panel: var(--bg-panel);
+  --color-raised: var(--bg-raised);
+  --color-raised-hover: var(--bg-raised-hover);
+  --color-seg-on: var(--seg-on);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-grid-bg: var(--grid-bg);
+  --color-grid-header: var(--grid-header);
+  --color-grid-row-alt: var(--grid-row-alt);
+  --color-grid-row-hover: var(--grid-row-hover);
+  --color-grid-line: var(--grid-line);
+  --color-grid-accent: var(--grid-accent);
+
+  /* Type roles. Components use these, never raw size / weight / leading classes. */
+  --text-title: 18px;
+  --text-title--line-height: 24px;
+  --text-title--font-weight: 700;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-label--font-weight: 600;
+  --text-body: 13px;
+  --text-body--line-height: 18px;
+  --text-body--font-weight: 400;
+  --text-caption: 11px;
+  --text-caption--line-height: 15px;
+  --text-caption--font-weight: 400;
+  --text-micro: 10px;
+  --text-micro--line-height: 14px;
+  --text-micro--font-weight: 600;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+/* Placeholder rows (loading, evicted, frontier) and failed chunks. */
+.grid-row-placeholder {
+  background-color: color-mix(in oklab, var(--bg-panel) 60%, transparent);
+}
+
+.grid-row-failed {
+  background-color: color-mix(in oklab, var(--bad) 10%, transparent);
+}
