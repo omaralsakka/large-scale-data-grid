@@ -57,6 +57,9 @@ catalogs:
     pg:
       specifier: ^8.23.1
       version: 8.23.1
+    pino:
+      specifier: ^10.4.0
+      version: 10.4.0
     prettier:
       specifier: ^3.10.1
       version: 3.10.1
@@ -141,6 +144,74 @@ importers:
       '@types/ws':
         specifier: 'catalog:'
         version: 8.18.2
+      testkit:
+        specifier: workspace:*
+        version: link:../../packages/testkit
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
+
+  apps/projector:
+    dependencies:
+      contracts:
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      db:
+        specifier: workspace:*
+        version: link:../../packages/db
+      ioredis:
+        specifier: 'catalog:'
+        version: 6.1.0
+      kysely:
+        specifier: 'catalog:'
+        version: 0.29.9
+      pino:
+        specifier: 'catalog:'
+        version: 10.4.0
+      query:
+        specifier: workspace:*
+        version: link:../../packages/query
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      testkit:
+        specifier: workspace:*
+        version: link:../../packages/testkit
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
+
+  apps/write-api:
+    dependencies:
+      contracts:
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      db:
+        specifier: workspace:*
+        version: link:../../packages/db
+      fastify:
+        specifier: 'catalog:'
+        version: 5.12.8
+      kysely:
+        specifier: 'catalog:'
+        version: 0.29.9
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
       testkit:
         specifier: workspace:*
         version: link:../../packages/testkit
