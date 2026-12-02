@@ -6,9 +6,7 @@ import { useGridStore } from "../store/useGridStore";
 
 /** The element whose `scrollTop` is the rows' pixel offset. */
 const bodyOf = (container: HTMLDivElement | null) =>
-  container?.querySelector<HTMLDivElement>(
-    ".ag-body-vertical-scroll-viewport, .ag-body-viewport",
-  ) ?? null;
+  container?.querySelector<HTMLDivElement>(".ag-grid-viewport, .ag-body-viewport") ?? null;
 
 /** No more rows will arrive below, so a target past the end can never be reached. */
 const tailSettled = () =>

@@ -18,3 +18,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm verify
       - run: pnpm build
+
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -f infra/Dockerfile --target service .
+      - run: docker build -f infra/Dockerfile --target web .

@@ -45,6 +45,7 @@ export const GridStats = () => {
       />
       <Stat label="Retries" value={formatCount(counters.retries)} />
       <Stat label="Evictions" value={formatCount(counters.evictions)} />
+      <Stat label="Rebases" value={formatCount(counters.rebases)} />
       <Stat label="Changes" value={formatCount(counters.changesApplied)} />
     </dl>
   );

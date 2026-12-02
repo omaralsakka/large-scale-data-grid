@@ -1,5 +1,20 @@
 name: large-scale-data-grid
 
+# `pnpm infra:up` starts PostgreSQL and Redis only (for `pnpm dev:*`).
+# `pnpm demo:up` adds the `demo` profile: setup (migrate + seed), the three services and NGINX on :8180 (DEMO_PORT).
+
+# Every Node service runs the same image. `setup` builds it; the others reuse the tag.
+x-service: &service
+  image: large-scale-data-grid/service
+  pull_policy: never
+  restart: unless-stopped
+  profiles: [demo]
+
+x-env: &env
+  DATABASE_URL: postgres://grid:grid@postgres:5432/grid
+  REDIS_URL: redis://redis:6379
+  ENABLE_FAULTS: ${ENABLE_FAULTS:-true}
+
 services:
   postgres:
     image: postgres:17-alpine
@@ -27,6 +42,81 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+
+  setup:
+    <<: *service
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: service
+    pull_policy: build
+    restart: "no"
+    command: ["node", "packages/db/src/cli/setup.ts"]
+    environment:
+      <<: *env
+      SEED_ROWS: ${SEED_ROWS:-1000000}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  grid-api:
+    <<: *service
+    command: ["node", "apps/grid-api/src/main.ts"]
+    environment: *env
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3101/healthz"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  write-api:
+    <<: *service
+    command: ["node", "apps/write-api/src/main.ts"]
+    environment: *env
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3102/healthz"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  projector:
+    <<: *service
+    command: ["node", "apps/projector/src/main.ts"]
+    environment: *env
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  nginx:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: web
+    image: large-scale-data-grid/web
+    restart: unless-stopped
+    profiles: [demo]
+    ports:
+      - "${DEMO_PORT:-8180}:80"
+    depends_on:
+      grid-api:
+        condition: service_healthy
+      write-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
 
 volumes:
   postgres-data:
