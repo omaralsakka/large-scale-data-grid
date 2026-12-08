@@ -38,6 +38,7 @@ export const CustomerGrid = () => {
         rowHeight={ROW_HEIGHT_PX}
         rowClassRules={ROW_CLASS_RULES}
         suppressScrollOnNewData
+        suppressDragLeaveHidesColumns
         onGridReady={onGridReady}
         onModelUpdated={onModelUpdated}
         onBodyScroll={onBodyScroll}

@@ -20,6 +20,8 @@ export const COLUMNS: ColDef<GridRowData>[] = [
     colId: "id",
     headerName: "Customer",
     width: 140,
+    // Placeholder rows span every column from this one, so it stays first.
+    lockPosition: "left",
     valueGetter: field("id"),
     cellRenderer: SlotCell,
     colSpan: ({ data }) => (data?.slot.kind === "row" ? 1 : COLUMN_COUNT),
@@ -57,5 +59,4 @@ export const COLUMNS: ColDef<GridRowData>[] = [
 export const DEFAULT_COLUMN: ColDef<GridRowData> = {
   sortable: false,
   resizable: true,
-  suppressMovable: true,
 };
