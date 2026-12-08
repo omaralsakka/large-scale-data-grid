@@ -46,6 +46,8 @@ The page is the table only: the AG Grid table, centred at 80% of the window's wi
 | Top · Reset | Scroll to the newest row, or start over with a new session.                                                            |
 | Faults      | Inject failures: chunk timeouts, Redis down, relay down, expired sessions.                                             |
 
+Drag a column header to reorder the columns. The Customer column stays first, because loading and failed rows span the table from it.
+
 The line under the controls shows the connection, the snapshot revision, the rows loaded and held in memory, where the last chunk came from (Redis or PostgreSQL) and how long it took, and counters for retries, evictions, rebases and live changes.
 
 ## How it works
